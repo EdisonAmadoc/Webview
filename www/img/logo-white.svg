@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="moonGradW" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8eaf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c5cae9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="cloudGradW" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1de9b6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00bfa5;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Moon body -->
+  <path d="M280 60 C170 60, 80 160, 80 280 C80 400, 170 480, 280 480 C220 440, 180 370, 180 280 C180 190, 220 120, 280 60 Z" 
+        fill="url(#moonGradW)" stroke="#7c4dff" stroke-width="14" stroke-linejoin="round"/>
+  
+  <!-- Top-right cloud -->
+  <g transform="translate(310, 80)">
+    <ellipse cx="30" cy="35" rx="30" ry="20" fill="url(#cloudGradW)" stroke="#7c4dff" stroke-width="8"/>
+    <ellipse cx="60" cy="30" rx="35" ry="22" fill="url(#cloudGradW)" stroke="#7c4dff" stroke-width="8"/>
+    <ellipse cx="45" cy="38" rx="32" ry="18" fill="url(#cloudGradW)"/>
+  </g>
+  
+  <!-- Bottom-left cloud -->
+  <g transform="translate(60, 370)">
+    <ellipse cx="25" cy="30" rx="25" ry="17" fill="url(#cloudGradW)" stroke="#7c4dff" stroke-width="8"/>
+    <ellipse cx="52" cy="26" rx="30" ry="19" fill="url(#cloudGradW)" stroke="#7c4dff" stroke-width="8"/>
+    <ellipse cx="38" cy="32" rx="28" ry="16" fill="url(#cloudGradW)"/>
+  </g>
+  
+  <!-- ZZZ letters -->
+  <g fill="#ffd54f" font-family="Arial Black, Arial, sans-serif" font-weight="900">
+    <!-- Big Z bottom -->
+    <text x="310" y="340" font-size="72" transform="rotate(-5, 310, 340)">Z</text>
+    <!-- Medium Z middle -->
+    <text x="350" y="270" font-size="56" transform="rotate(-8, 350, 270)">Z</text>
+    <!-- Small Z top -->
+    <text x="380" y="210" font-size="42" transform="rotate(-10, 380, 210)">Z</text>
+  </g>
+</svg>

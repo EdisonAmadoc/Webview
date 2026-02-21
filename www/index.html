@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0e27" />
+  <link rel="icon" type="image/png" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-192.png" />
+  <title>DreamFlow - Control del Sueño</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-icon">
+        <img src="img/logo-white.svg" alt="DreamFlow" class="splash-logo-img" />
+        <div class="splash-stars">
+          <span class="star" style="--delay: 0s; --x: -50px; --y: -60px;">✦</span>
+          <span class="star" style="--delay: 0.3s; --x: 55px; --y: -35px;">✧</span>
+          <span class="star" style="--delay: 0.6s; --x: -40px; --y: 50px;">✦</span>
+          <span class="star" style="--delay: 0.9s; --x: 60px; --y: 40px;">✧</span>
+          <span class="star" style="--delay: 1.2s; --x: 0px; --y: -70px;">✦</span>
+        </div>
+      </div>
+      <h1 class="splash-title">DreamFlow</h1>
+      <p class="splash-subtitle">Tu compañero de sueño inteligente</p>
+      <div class="splash-loader">
+        <div class="loader-wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app hidden">
+    <!-- Floating particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <img src="img/logo-white.svg" alt="DreamFlow" class="header-logo-img" />
+        <span class="header-title">DreamFlow</span>
+      </div>
+      <div class="header-right">
+        <button class="btn-icon" id="btnProfile" aria-label="Perfil">
+          <i class="fas fa-user-circle"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Views Container -->
+    <main class="views-container">
+
+      <!-- ========== HOME VIEW ========== -->
+      <section id="viewHome" class="view active">
+        <div class="home-greeting">
+          <h2 id="greetingText">Buenas noches</h2>
+          <p id="currentDate" class="date-text"></p>
+        </div>
+
+        <!-- Sleep Quality Card -->
+        <div class="card glass-card sleep-quality-card">
+          <div class="quality-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" class="ring-bg" />
+              <circle cx="60" cy="60" r="52" class="ring-progress" id="qualityRing" />
+            </svg>
+            <div class="quality-value">
+              <span id="qualityScore">--</span>
+              <small>puntos</small>
+            </div>
+          </div>
+          <div class="quality-info">
+            <h3>Calidad del Sueño</h3>
+            <p id="qualityLabel">Sin datos aún</p>
+            <div class="quality-details">
+              <div class="detail-item">
+                <i class="fas fa-bed"></i>
+                <span id="lastSleepDuration">--</span>
+                <small>Duración</small>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-moon"></i>
+                <span id="lastBedtime">--</span>
+                <small>Dormido</small>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-sun"></i>
+                <span id="lastWakeup">--</span>
+                <small>Despierto</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <button class="action-btn primary-action" id="btnStartSleep">
+            <div class="action-icon pulse-icon">
+              <i class="fas fa-bed"></i>
+            </div>
+            <span>Iniciar Sueño</span>
+          </button>
+          <button class="action-btn" id="btnQuickSound">
+            <div class="action-icon">
+              <i class="fas fa-headphones"></i>
+            </div>
+            <span>Sonidos</span>
+          </button>
+          <button class="action-btn" id="btnQuickTips">
+            <div class="action-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <span>Consejos</span>
+          </button>
+        </div>
+
+        <!-- Weekly Overview -->
+        <div class="card glass-card">
+          <h3 class="card-title"><i class="fas fa-chart-bar"></i> Esta Semana</h3>
+          <div class="week-chart" id="weekChart"></div>
+          <div class="week-labels" id="weekLabels"></div>
+        </div>
+
+        <!-- Sleep Tip of the Day -->
+        <div class="card glass-card tip-card">
+          <div class="tip-icon"><i class="fas fa-star"></i></div>
+          <div class="tip-content">
+            <h4>Consejo del día</h4>
+            <p id="dailyTip">Cargando...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SLEEP TRACKER VIEW ========== -->
+      <section id="viewTracker" class="view">
+        <div class="tracker-container">
+          <!-- State: Ready to sleep -->
+          <div id="trackerReady" class="tracker-state">
+            <div class="moon-animation">
+              <div class="moon-glow"></div>
+              <img src="img/logo-white.svg" alt="DreamFlow" class="moon-logo-img" />
+            </div>
+            <h2>¿Listo para dormir?</h2>
+            <p class="tracker-time" id="trackerCurrentTime"></p>
+            
+            <!-- Alarm Setting -->
+            <div class="alarm-setting">
+              <label class="alarm-toggle">
+                <input type="checkbox" id="alarmEnabled" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Alarma</span>
+              </label>
+              <div class="alarm-time-picker" id="alarmTimePicker">
+                <input type="time" id="alarmTime" value="07:00" />
+              </div>
+            </div>
+
+            <!-- Mood Selection -->
+            <div class="mood-section">
+              <p>¿Cómo te sientes?</p>
+              <div class="mood-options">
+                <button class="mood-btn" data-mood="energetic"><span>😊</span><small>Bien</small></button>
+                <button class="mood-btn" data-mood="normal"><span>😐</span><small>Normal</small></button>
+                <button class="mood-btn" data-mood="tired"><span>😴</span><small>Cansado</small></button>
+                <button class="mood-btn" data-mood="stressed"><span>😰</span><small>Estresado</small></button>
+                <button class="mood-btn" data-mood="anxious"><span>😟</span><small>Ansioso</small></button>
+              </div>
+            </div>
+
+            <button class="btn-sleep-start" id="btnSleepStart">
+              <i class="fas fa-power-off"></i>
+              <span>Comenzar a Dormir</span>
+            </button>
+          </div>
+
+          <!-- State: Sleeping -->
+          <div id="trackerSleeping" class="tracker-state hidden">
+            <div class="sleeping-animation">
+              <div class="breathing-circle"></div>
+              <img src="img/logo-white.svg" alt="Durmiendo" class="sleeping-logo-img" />
+            </div>
+            <h2>Dulces sueños...</h2>
+            <div class="sleep-timer">
+              <span id="sleepElapsed">00:00:00</span>
+              <small>tiempo durmiendo</small>
+            </div>
+            <div class="sleep-info-bar">
+              <div class="info-item">
+                <i class="fas fa-moon"></i>
+                <span id="sleepStartedAt">--:--</span>
+                <small>Inicio</small>
+              </div>
+              <div class="info-item" id="alarmInfoItem" style="display:none">
+                <i class="fas fa-bell"></i>
+                <span id="alarmSetFor">--:--</span>
+                <small>Alarma</small>
+              </div>
+            </div>
+            <button class="btn-wake-up" id="btnWakeUp">
+              <i class="fas fa-sun"></i>
+              <span>Despertar</span>
+            </button>
+          </div>
+
+          <!-- State: Wake up summary -->
+          <div id="trackerSummary" class="tracker-state hidden">
+            <div class="summary-icon">
+              <i class="fas fa-sun"></i>
+            </div>
+            <h2>¡Buenos días!</h2>
+            
+            <div class="summary-card glass-card">
+              <div class="summary-stat main-stat">
+                <span class="stat-value" id="summaryDuration">--</span>
+                <span class="stat-label">Horas dormidas</span>
+              </div>
+              <div class="summary-stats-row">
+                <div class="summary-stat">
+                  <span class="stat-value" id="summaryBedtime">--</span>
+                  <span class="stat-label">Te dormiste</span>
+                </div>
+                <div class="summary-stat">
+                  <span class="stat-value" id="summaryWakeTime">--</span>
+                  <span class="stat-label">Despertaste</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-rating">
+              <p>¿Cómo dormiste?</p>
+              <div class="rating-stars">
+                <button class="star-btn" data-rating="1"><i class="fas fa-star"></i></button>
+                <button class="star-btn" data-rating="2"><i class="fas fa-star"></i></button>
+                <button class="star-btn" data-rating="3"><i class="fas fa-star"></i></button>
+                <button class="star-btn" data-rating="4"><i class="fas fa-star"></i></button>
+                <button class="star-btn" data-rating="5"><i class="fas fa-star"></i></button>
+              </div>
+              <div class="dream-note">
+                <textarea id="dreamNote" placeholder="¿Tuviste algún sueño? Anótalo aquí..."></textarea>
+              </div>
+            </div>
+
+            <button class="btn-save-summary" id="btnSaveSummary">
+              <i class="fas fa-check"></i> Guardar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SOUNDS VIEW ========== -->
+      <section id="viewSounds" class="view">
+        <h2 class="view-title">Sonidos Relajantes</h2>
+        <p class="view-subtitle">Elige un ambiente para dormir mejor</p>
+        
+        <!-- Sound Mixer -->
+        <div class="sound-mixer">
+          <div class="sound-card glass-card" data-sound="rain">
+            <div class="sound-visual rain-visual">
+              <i class="fas fa-cloud-rain"></i>
+            </div>
+            <h4>Lluvia</h4>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" />
+            <button class="sound-toggle-btn"><i class="fas fa-play"></i></button>
+          </div>
+
+          <div class="sound-card glass-card" data-sound="ocean">
+            <div class="sound-visual ocean-visual">
+              <i class="fas fa-water"></i>
+            </div>
+            <h4>Océano</h4>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" />
+            <button class="sound-toggle-btn"><i class="fas fa-play"></i></button>
+          </div>
+
+          <div class="sound-card glass-card" data-sound="forest">
+            <div class="sound-visual forest-visual">
+              <i class="fas fa-tree"></i>
+            </div>
+            <h4>Bosque</h4>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" />
+            <button class="sound-toggle-btn"><i class="fas fa-play"></i></button>
+          </div>
+
+          <div class="sound-card glass-card" data-sound="fireplace">
+            <div class="sound-visual fire-visual">
+              <i class="fas fa-fire"></i>
+            </div>
+            <h4>Chimenea</h4>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" />
+            <button class="sound-toggle-btn"><i class="fas fa-play"></i></button>
+          </div>
+
+          <div class="sound-card glass-card" data-sound="wind">
+            <div class="sound-visual wind-visual">
+              <i class="fas fa-wind"></i>
+            </div>
+            <h4>Viento</h4>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" />
+            <button class="sound-toggle-btn"><i class="fas fa-play"></i></button>
+          </div>
+
+          <div class="sound-card glass-card" data-sound="whitenoise">
+            <div class="sound-visual noise-visual">
+              <i class="fas fa-circle-notch"></i>
+            </div>
+            <h4>Ruido Blanco</h4>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" />
+            <button class="sound-toggle-btn"><i class="fas fa-play"></i></button>
+          </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="sound-timer glass-card">
+          <h4><i class="fas fa-clock"></i> Temporizador</h4>
+          <div class="timer-options">
+            <button class="timer-btn" data-minutes="15">15 min</button>
+            <button class="timer-btn" data-minutes="30">30 min</button>
+            <button class="timer-btn" data-minutes="45">45 min</button>
+            <button class="timer-btn" data-minutes="60">1 hora</button>
+            <button class="timer-btn active" data-minutes="0">∞</button>
+          </div>
+          <p class="timer-status" id="soundTimerStatus">Sin temporizador</p>
+        </div>
+      </section>
+
+      <!-- ========== STATS VIEW ========== -->
+      <section id="viewStats" class="view">
+        <h2 class="view-title">Estadísticas</h2>
+        <p class="view-subtitle">Tu historial de sueño</p>
+
+        <!-- Summary Cards -->
+        <div class="stats-overview">
+          <div class="stat-card glass-card">
+            <i class="fas fa-clock"></i>
+            <span class="stat-number" id="avgSleepTime">--</span>
+            <small>Promedio horas</small>
+          </div>
+          <div class="stat-card glass-card">
+            <i class="fas fa-star"></i>
+            <span class="stat-number" id="avgRating">--</span>
+            <small>Calidad promedio</small>
+          </div>
+          <div class="stat-card glass-card">
+            <i class="fas fa-fire"></i>
+            <span class="stat-number" id="streakCount">0</span>
+            <small>Racha (días)</small>
+          </div>
+          <div class="stat-card glass-card">
+            <i class="fas fa-calendar"></i>
+            <span class="stat-number" id="totalNights">0</span>
+            <small>Noches registradas</small>
+          </div>
+        </div>
+
+        <!-- Monthly Chart -->
+        <div class="card glass-card">
+          <h3 class="card-title"><i class="fas fa-chart-line"></i> Últimos 14 días</h3>
+          <div class="monthly-chart" id="monthlyChart"></div>
+        </div>
+
+        <!-- Sleep History -->
+        <div class="card glass-card">
+          <h3 class="card-title"><i class="fas fa-history"></i> Historial</h3>
+          <div class="history-list" id="historyList">
+            <p class="empty-state">No hay registros aún</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== TIPS VIEW ========== -->
+      <section id="viewTips" class="view">
+        <h2 class="view-title">Consejos para Dormir</h2>
+        <p class="view-subtitle">Mejora tu higiene del sueño</p>
+
+        <div class="tips-container" id="tipsContainer"></div>
+
+        <!-- Breathing Exercise -->
+        <div class="card glass-card breathing-card">
+          <h3 class="card-title"><i class="fas fa-lungs"></i> Ejercicio de Respiración 4-7-8</h3>
+          <p class="breathing-desc">Esta técnica te ayuda a relajarte antes de dormir</p>
+          <div class="breathing-circle-container">
+            <div class="breathing-visual" id="breathingVisual">
+              <span id="breathingText">Iniciar</span>
+            </div>
+          </div>
+          <button class="btn-breathing" id="btnBreathing">
+            <i class="fas fa-play"></i> Comenzar Ejercicio
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="viewHome">
+        <i class="fas fa-home"></i>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-btn" data-view="viewTracker">
+        <i class="fas fa-bed"></i>
+        <span>Dormir</span>
+      </button>
+      <button class="nav-btn" data-view="viewSounds">
+        <i class="fas fa-headphones"></i>
+        <span>Sonidos</span>
+      </button>
+      <button class="nav-btn" data-view="viewStats">
+        <i class="fas fa-chart-pie"></i>
+        <span>Stats</span>
+      </button>
+      <button class="nav-btn" data-view="viewTips">
+        <i class="fas fa-lightbulb"></i>
+        <span>Tips</span>
+      </button>
+    </nav>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+      <div class="modal-content glass-card">
+        <div class="modal-header">
+          <h3>Tu Perfil</h3>
+          <button class="modal-close" id="closeProfile"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="profile-form">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="profileName" placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label>Meta de sueño (horas)</label>
+            <input type="number" id="sleepGoal" min="4" max="12" value="8" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label>Hora ideal para dormir</label>
+            <input type="time" id="idealBedtime" value="22:30" />
+          </div>
+          <button class="btn-save" id="btnSaveProfile">
+            <i class="fas fa-save"></i> Guardar
+          </button>
+          <button class="btn-danger" id="btnClearData">
+            <i class="fas fa-trash"></i> Borrar todos los datos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

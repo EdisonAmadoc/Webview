@@ -1,0 +1,31 @@
+{
+  "name": "dreamflow",
+  "version": "1.0.0",
+  "description": "DreamFlow - App de control y seguimiento del sueño",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx cap serve",
+    "build": "echo 'Build complete'",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios"
+  },
+  "keywords": [
+    "sleep",
+    "tracker",
+    "health",
+    "capacitor"
+  ],
+  "author": "DreamFlow",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/cli": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  }
+}
